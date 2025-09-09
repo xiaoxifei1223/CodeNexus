@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
-from api.logging_config import setup_logging
+from logging_config import setup_logging
 
 # Configure logging
 setup_logging()
@@ -25,7 +25,7 @@ if missing_vars:
 
 # Configure Google Generative AI
 import google.generativeai as genai
-from api.config import GOOGLE_API_KEY
+from config import GOOGLE_API_KEY
 
 if GOOGLE_API_KEY:
     genai.configure(api_key=GOOGLE_API_KEY)
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8001))
 
     # Import the app here to ensure environment variables are set first
-    from api.api import app
+    from api import app
 
     logger.info(f"Starting Streaming API on port {port}")
 
